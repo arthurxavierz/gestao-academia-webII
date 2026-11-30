@@ -5,6 +5,7 @@ import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.core.userdetails.UserDetailsService;
 
+import com.academia.gestao.service.AcessoService;
 import com.academia.gestao.service.AlunoService;
 import com.academia.gestao.service.CobrancaService;
 import com.academia.gestao.service.InstrutorService;
@@ -55,6 +56,11 @@ public class TestConfig {
     @Bean
     public PagamentoService pagamentoService() {
         return Mockito.mock(PagamentoService.class);
+    }
+
+    @Bean
+    public AcessoService acessoService() {
+        return Mockito.mock(AcessoService.class);
     }
 
     @Bean

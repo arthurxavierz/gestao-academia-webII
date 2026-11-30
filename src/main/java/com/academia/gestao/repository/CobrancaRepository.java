@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 
 import com.academia.gestao.model.Cobranca;
 import com.academia.gestao.model.StatusCobranca;
+import com.academia.gestao.model.StatusMatricula;
 
 @Repository
 public interface CobrancaRepository extends JpaRepository<Cobranca, Long> {
@@ -15,5 +16,8 @@ public interface CobrancaRepository extends JpaRepository<Cobranca, Long> {
     List<Cobranca> findAllByOrderByDataVencimentoAsc();
 
     List<Cobranca> findByStatusAndDataVencimentoBefore(StatusCobranca status, LocalDate data);
+
+    boolean existsByMatriculaAlunoIdAndMatriculaStatusAndStatusNotAndDataVencimentoBefore(Long alunoId,
+            StatusMatricula statusMatricula, StatusCobranca status, LocalDate data);
 
 }

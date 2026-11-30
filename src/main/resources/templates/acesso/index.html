@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Check-in')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/menu :: menu('acessos')}"></aside>
+
+    <main class="conteudo">
+        <header th:replace="~{fragments/menu :: topo('Check-in')}"></header>
+
+        <div class="pagina">
+            <div class="pagina-cabecalho">
+                <div>
+                    <h2>Check-in</h2>
+                    <p>Registre a entrada do aluno. Só entra quem tem matrícula ativa e está com as mensalidades em dia.</p>
+                </div>
+            </div>
+
+            <div th:if="${param.liberado}" class="alert alert-success">
+                Entrada liberada para <strong th:text="${acessos[0].aluno.nome}"></strong>.
+            </div>
+            <div th:if="${param.negado}" class="alert alert-danger">
+                Entrada negada para <strong th:text="${acessos[0].aluno.nome}"></strong>:
+                <span th:text="${acessos[0].motivo}"></span>.
+            </div>
+            <div th:if="${param.erroAluno}" class="alert alert-warning">
+                Escolha um aluno para registrar a entrada.
+            </div>
+
+            <div class="card-form mb-4">
+                <form th:action="@{/acessos/registrar}" method="post" class="row g-3 align-items-end">
+                    <div class="col-md-8">
+                        <label for="alunoId" class="form-label">Aluno</label>
+                        <select id="alunoId" name="alunoId" class="form-select">
+                            <option value="">Escolha o aluno</option>
+                            <option th:each="a : ${alunos}" th:value="${a.id}" th:text="${a.nome + ' (' + a.cpf + ')'}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-principal w-100">
+                            <i class="bi bi-door-open"></i> Registrar entrada
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-tabela">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th>Data e hora</th>
+                            <th>Aluno</th>
+                            <th>Situação</th>
+                            <th>Motivo</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="acesso : ${acessos}">
+                            <td class="text-nowrap" th:text="${#temporals.format(acesso.dataHora, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td class="fw-semibold" th:text="${acesso.aluno.nome}"></td>
+                            <td>
+                                <span th:if="${acesso.autorizado}" class="badge-status ativo">Liberada</span>
+                                <span th:unless="${acesso.autorizado}" class="badge-status atrasada">Negada</span>
+                            </td>
+                            <td class="text-secondary" th:text="${acesso.motivo}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(acessos)}">
+                            <td colspan="4" class="vazio">Nenhuma entrada registrada.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+    </main>
+</div>
+<th:block th:replace="~{fragments/footer :: scripts}"></th:block>
+</body>
+</html>
