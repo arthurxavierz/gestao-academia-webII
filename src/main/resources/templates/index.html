@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="pt-BR">
 <head th:replace="~{fragments/head :: head('Início')}"></head>
 <body>
 <div class="app">
@@ -18,6 +18,43 @@
                 <i class="bi bi-lightning-charge-fill banner-icone"></i>
             </section>
 
+            <th:block sec:authorize="hasAuthority('Admin')">
+                <h3 class="secao-titulo">Resumo</h3>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="indicador">
+                            <span class="atalho-icone cor-2"><i class="bi bi-people"></i></span>
+                            <small>Alunos ativos</small>
+                            <strong th:text="${alunosAtivos}">0</strong>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="indicador">
+                            <span class="atalho-icone cor-3"><i class="bi bi-cash-coin"></i></span>
+                            <small>Receita do mês</small>
+                            <strong th:text="${'R$ ' + #numbers.formatDecimal(receitaMes, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <a th:href="@{/mensalidades}" class="indicador">
+                            <span class="atalho-icone cor-1"><i class="bi bi-exclamation-triangle"></i></span>
+                            <small>Mensalidades atrasadas</small>
+                            <strong th:text="${atrasadas}">0</strong>
+                        </a>
+                    </div>
+                </div>
+
+                <h3 class="secao-titulo">Entradas da semana</h3>
+                <div class="grafico mb-4">
+                    <div class="grafico-coluna" th:each="dia : ${entradas}">
+                        <span class="grafico-valor" th:text="${dia.value}">0</span>
+                        <div class="grafico-barra"
+                             th:style="'height: ' + (${maiorEntrada} > 0 ? ${dia.value * 75 / maiorEntrada} : 0) + '%'"></div>
+                        <small th:text="${dia.key}">01/12</small>
+                    </div>
+                </div>
+            </th:block>
+
             <h3 class="secao-titulo">Acesso rápido</h3>
             <div class="row g-3">
                 <div class="col-sm-6 col-xl-3">
@@ -27,25 +64,32 @@
                         <small>Valores, duração e modalidades</small>
                     </a>
                 </div>
-                <div class="col-sm-6 col-xl-3">
+                <div class="col-sm-6 col-xl-3" sec:authorize="hasAnyAuthority('Admin', 'Recepcao')">
                     <a th:href="@{/alunos}" class="atalho">
                         <span class="atalho-icone cor-2"><i class="bi bi-people"></i></span>
                         <strong>Alunos</strong>
                         <small>Cadastro e busca de alunos</small>
                     </a>
                 </div>
-                <div class="col-sm-6 col-xl-3">
+                <div class="col-sm-6 col-xl-3" sec:authorize="hasAnyAuthority('Admin', 'Recepcao')">
                     <a th:href="@{/matriculas}" class="atalho">
                         <span class="atalho-icone cor-3"><i class="bi bi-journal-check"></i></span>
                         <strong>Matrículas</strong>
                         <small>Plano, instrutor e vencimento</small>
                     </a>
                 </div>
-                <div class="col-sm-6 col-xl-3">
+                <div class="col-sm-6 col-xl-3" sec:authorize="hasAnyAuthority('Admin', 'Recepcao')">
                     <a th:href="@{/acessos}" class="atalho">
                         <span class="atalho-icone cor-4"><i class="bi bi-door-open"></i></span>
                         <strong>Check-in</strong>
                         <small>Entrada dos alunos</small>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3" sec:authorize="hasAuthority('Aluno')">
+                    <a th:href="@{/minha-conta}" class="atalho">
+                        <span class="atalho-icone cor-2"><i class="bi bi-person-badge"></i></span>
+                        <strong>Minha conta</strong>
+                        <small>Plano, mensalidades e entradas</small>
                     </a>
                 </div>
             </div>

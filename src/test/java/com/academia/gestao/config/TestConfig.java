@@ -9,6 +9,7 @@ import com.academia.gestao.service.AcessoService;
 import com.academia.gestao.service.AlunoService;
 import com.academia.gestao.service.AreaAlunoService;
 import com.academia.gestao.service.CobrancaService;
+import com.academia.gestao.service.HomeService;
 import com.academia.gestao.service.InstrutorService;
 import com.academia.gestao.service.MatriculaService;
 import com.academia.gestao.service.ModalidadeService;
@@ -67,6 +68,11 @@ public class TestConfig {
     @Bean
     public AreaAlunoService areaAlunoService() {
         return Mockito.mock(AreaAlunoService.class);
+    }
+
+    @Bean
+    public HomeService homeService() {
+        return Mockito.mock(HomeService.class);
     }
 
     @Bean

@@ -322,6 +322,62 @@ body {
 .cor-3 { background: #dcfce7; color: #16a34a; }
 .cor-4 { background: #f3e8ff; color: #9333ea; }
 
+.indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    padding: 22px;
+    text-decoration: none;
+    color: var(--cor-texto);
+    height: 100%;
+}
+
+.indicador small {
+    color: var(--cor-texto-suave);
+}
+
+.indicador strong {
+    font-size: 1.6rem;
+}
+
+.grafico {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    height: 220px;
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.grafico-coluna {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+}
+
+.grafico-barra {
+    width: 100%;
+    max-width: 48px;
+    min-height: 4px;
+    background: var(--cor-principal);
+    border-radius: 8px 8px 0 0;
+}
+
+.grafico-coluna small,
+.grafico-valor {
+    color: var(--cor-texto-suave);
+    font-size: .8rem;
+}
+
 .pagina-cabecalho {
     display: flex;
     align-items: center;
