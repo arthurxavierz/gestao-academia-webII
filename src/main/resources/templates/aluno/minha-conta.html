@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Minha conta')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/menu :: menu('minha-conta')}"></aside>
+
+    <main class="conteudo">
+        <header th:replace="~{fragments/menu :: topo('Minha conta')}"></header>
+
+        <div class="pagina">
+            <div th:if="${aluno == null}" class="alert alert-warning">
+                Seu usuário ainda não está ligado a um cadastro de aluno. Procure a recepção da academia.
+            </div>
+
+            <th:block th:if="${aluno != null}">
+                <div class="pagina-cabecalho">
+                    <div>
+                        <h2 th:text="${'Olá, ' + aluno.nome}">Olá</h2>
+                        <p>Acompanhe seu plano, suas mensalidades e suas entradas na academia.</p>
+                    </div>
+                </div>
+
+                <div th:if="${matricula == null}" class="alert alert-warning">
+                    Você não tem matrícula ativa no momento.
+                </div>
+
+                <div th:if="${matricula != null}" class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="card-form h-100">
+                            <small class="text-secondary">Plano</small>
+                            <h4 class="mb-0" th:text="${matricula.plano.nome}">Mensal</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card-form h-100">
+                            <small class="text-secondary">Vencimento da matrícula</small>
+                            <h4 class="mb-0" th:text="${#temporals.format(matricula.dataFim, 'dd/MM/yyyy')}">01/01/2027</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card-form h-100">
+                            <small class="text-secondary">Instrutor</small>
+                            <h4 class="mb-0" th:text="${matricula.instrutor?.nome}">Carlos</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="secao-titulo" th:if="${matricula != null}">Minhas mensalidades</h3>
+                <div class="card-tabela mb-4" th:if="${matricula != null}">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th>Parcela</th>
+                                <th>Vencimento</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="cobranca : ${cobrancas}">
+                                <td th:text="${cobranca.parcela + 'ª'}"></td>
+                                <td class="text-nowrap" th:text="${#temporals.format(cobranca.dataVencimento, 'dd/MM/yyyy')}"></td>
+                                <td class="text-nowrap" th:text="${'R$ ' + #numbers.formatDecimal(cobranca.valor, 1, 'POINT', 2, 'COMMA')}"></td>
+                                <td>
+                                    <span th:if="${cobranca.status.name() == 'ABERTA'}" class="badge-status aberta">Aberta</span>
+                                    <span th:if="${cobranca.status.name() == 'PAGA'}" class="badge-status ativo">Paga</span>
+                                    <span th:if="${cobranca.status.name() == 'ATRASADA'}" class="badge-status atrasada">Atrasada</span>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(cobrancas)}">
+                                <td colspan="4" class="vazio">Nenhuma mensalidade.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <h3 class="secao-titulo">Minhas entradas</h3>
+                <div class="card-tabela">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th>Data e hora</th>
+                                <th>Situação</th>
+                                <th>Motivo</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="acesso : ${acessos}">
+                                <td class="text-nowrap" th:text="${#temporals.format(acesso.dataHora, 'dd/MM/yyyy HH:mm')}"></td>
+                                <td>
+                                    <span th:if="${acesso.autorizado}" class="badge-status ativo">Liberada</span>
+                                    <span th:unless="${acesso.autorizado}" class="badge-status atrasada">Negada</span>
+                                </td>
+                                <td class="text-secondary" th:text="${acesso.motivo}"></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(acessos)}">
+                                <td colspan="3" class="vazio">Nenhuma entrada registrada.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </th:block>
+        </div>
+
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+    </main>
+</div>
+<th:block th:replace="~{fragments/footer :: scripts}"></th:block>
+</body>
+</html>

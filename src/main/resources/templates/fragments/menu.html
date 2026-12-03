@@ -12,13 +12,14 @@
         <span class="sidebar-titulo">Geral</span>
         <a th:href="@{/}" th:classappend="${ativo == 'inicio'} ? 'ativo'"><i class="bi bi-grid-1x2"></i> Início</a>
         <a sec:authorize="hasAuthority('Admin')" th:href="@{/register}" th:classappend="${ativo == 'usuarios'} ? 'ativo'"><i class="bi bi-person-gear"></i> Usuários</a>
+        <a sec:authorize="hasAuthority('Aluno')" th:href="@{/minha-conta}" th:classappend="${ativo == 'minha-conta'} ? 'ativo'"><i class="bi bi-person-badge"></i> Minha conta</a>
 
         <span class="sidebar-titulo">Academia</span>
         <a th:href="@{/planos}" th:classappend="${ativo == 'planos'} ? 'ativo'"><i class="bi bi-card-checklist"></i> Planos</a>
         <a th:href="@{/modalidades}" th:classappend="${ativo == 'modalidades'} ? 'ativo'"><i class="bi bi-bicycle"></i> Modalidades</a>
         <a th:href="@{/instrutores}" th:classappend="${ativo == 'instrutores'} ? 'ativo'"><i class="bi bi-person-badge"></i> Instrutores</a>
 
-        <span class="sidebar-titulo">Atendimento</span>
+        <span sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" class="sidebar-titulo">Atendimento</span>
         <a sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" th:href="@{/alunos}" th:classappend="${ativo == 'alunos'} ? 'ativo'"><i class="bi bi-people"></i> Alunos</a>
         <a sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" th:href="@{/matriculas}" th:classappend="${ativo == 'matriculas'} ? 'ativo'"><i class="bi bi-journal-check"></i> Matrículas</a>
         <a sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" th:href="@{/mensalidades}" th:classappend="${ativo == 'mensalidades'} ? 'ativo'"><i class="bi bi-cash-coin"></i> Mensalidades</a>

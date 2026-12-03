@@ -20,4 +20,6 @@ public interface CobrancaRepository extends JpaRepository<Cobranca, Long> {
     boolean existsByMatriculaAlunoIdAndMatriculaStatusAndStatusNotAndDataVencimentoBefore(Long alunoId,
             StatusMatricula statusMatricula, StatusCobranca status, LocalDate data);
 
+    List<Cobranca> findByMatriculaIdOrderByDataVencimentoAsc(Long matriculaId);
+
 }

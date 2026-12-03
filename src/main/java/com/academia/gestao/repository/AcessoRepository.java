@@ -12,4 +12,6 @@ public interface AcessoRepository extends JpaRepository<Acesso, Long> {
 
     List<Acesso> findAllByOrderByDataHoraDesc();
 
+    List<Acesso> findTop10ByAlunoIdOrderByDataHoraDesc(Long alunoId);
+
 }

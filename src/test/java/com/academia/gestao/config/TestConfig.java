@@ -7,6 +7,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 
 import com.academia.gestao.service.AcessoService;
 import com.academia.gestao.service.AlunoService;
+import com.academia.gestao.service.AreaAlunoService;
 import com.academia.gestao.service.CobrancaService;
 import com.academia.gestao.service.InstrutorService;
 import com.academia.gestao.service.MatriculaService;
@@ -61,6 +62,11 @@ public class TestConfig {
     @Bean
     public AcessoService acessoService() {
         return Mockito.mock(AcessoService.class);
+    }
+
+    @Bean
+    public AreaAlunoService areaAlunoService() {
+        return Mockito.mock(AreaAlunoService.class);
     }
 
     @Bean

@@ -37,6 +37,7 @@ public class SecurityConfig {
                 .requestMatchers("/mensalidades", "/mensalidades/**").hasAnyAuthority("Admin", "Recepcao")
                 .requestMatchers("/pagamentos", "/pagamentos/**").hasAnyAuthority("Admin", "Recepcao")
                 .requestMatchers("/acessos", "/acessos/**").hasAnyAuthority("Admin", "Recepcao")
+                .requestMatchers("/minha-conta").hasAuthority("Aluno")
                 .anyRequest().authenticated())
                 .formLogin(login -> login
                         .loginPage("/login")

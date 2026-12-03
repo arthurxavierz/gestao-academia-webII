@@ -1,6 +1,7 @@
 package com.academia.gestao.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
@@ -20,5 +21,9 @@ public interface MatriculaRepository extends JpaRepository<Matricula, Long> {
     boolean existsByPlanoId(Long planoId);
 
     boolean existsByInstrutorId(Long instrutorId);
+
+    Optional<Matricula> findFirstByAlunoIdAndStatus(Long alunoId, StatusMatricula status);
+
+    long countByStatus(StatusMatricula status);
 
 }
