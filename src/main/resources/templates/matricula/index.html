@@ -15,7 +15,7 @@
                     <p>Ligação de cada aluno com o plano que ele contratou e o instrutor que acompanha.</p>
                 </div>
                 <a th:href="@{/matriculas/nova}" class="btn btn-principal">
-                    <i class="bi bi-plus-lg"></i> Nova Matrícula
+                    Nova Matrícula
                 </a>
             </div>
 
@@ -52,10 +52,8 @@
                             </td>
                             <td class="text-end text-nowrap">
                                 <a th:if="${matricula.status.name() == 'ATIVA'}"
-                                   th:href="@{/matriculas/cancelar/{id}(id=${matricula.id})}" class="btn-acao perigo"
-                                   title="Cancelar" onclick="return confirm('Deseja realmente cancelar esta matrícula?')">
-                                    <i class="bi bi-x-circle"></i>
-                                </a>
+                                   th:href="@{/matriculas/cancelar/{id}(id=${matricula.id})}" class="btn btn-sm btn-outline-danger"
+                                   title="Cancelar" onclick="return confirm('Deseja realmente cancelar esta matrícula?')">Cancelar</a>
                             </td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(matriculas)}">

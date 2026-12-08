@@ -2,6 +2,8 @@ package com.academia.gestao.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -17,11 +19,32 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
+    @Order(1)
+    public SecurityFilterChain apiFilterChain(HttpSecurity http, AuthenticationProvider authenticationProvider)
+            throws Exception {
+        http
+                .securityMatcher("/api/**")
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.POST, "/api/planos/**").hasAuthority("Admin")
+                        .requestMatchers(HttpMethod.PUT, "/api/planos/**").hasAuthority("Admin")
+                        .requestMatchers(HttpMethod.DELETE, "/api/planos/**").hasAuthority("Admin")
+                        .anyRequest().authenticated())
+                .csrf(csrf -> csrf.disable())
+                .httpBasic(basic -> {
+                })
+                .authenticationProvider(authenticationProvider);
+
+        return http.build();
+    }
+
+    @Bean
+    @Order(2)
     public SecurityFilterChain filterChain(HttpSecurity http, AuthenticationProvider authenticationProvider)
             throws Exception {
 
         http.authorizeHttpRequests(requests -> requests
                 .requestMatchers("/css/**", "/error").permitAll()
+                .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/register", "/saveUser").hasAuthority("Admin")
                 .requestMatchers("/planos/novo", "/planos/salvar", "/planos/editar/**", "/planos/atualizar/**",
                         "/planos/excluir/**")

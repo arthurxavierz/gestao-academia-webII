@@ -15,7 +15,7 @@
                     <p>Geradas automaticamente quando o aluno é matriculado.</p>
                 </div>
                 <a th:href="@{/pagamentos}" class="btn btn-light">
-                    <i class="bi bi-receipt"></i> Ver pagamentos
+                    Ver pagamentos
                 </a>
             </div>
 
@@ -54,9 +54,7 @@
                             </td>
                             <td class="text-end text-nowrap">
                                 <a th:if="${cobranca.status.name() != 'PAGA'}"
-                                   th:href="@{/pagamentos/novo/{id}(id=${cobranca.id})}" class="btn-acao" title="Registrar pagamento">
-                                    <i class="bi bi-cash-coin"></i>
-                                </a>
+                                   th:href="@{/pagamentos/novo/{id}(id=${cobranca.id})}" class="btn btn-sm btn-outline-secondary" title="Registrar pagamento">Pagar</a>
                             </td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(cobrancas)}">

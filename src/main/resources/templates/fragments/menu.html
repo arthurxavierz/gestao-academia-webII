@@ -4,32 +4,31 @@
 
 <aside th:fragment="menu(ativo)" class="sidebar" id="sidebar">
     <a th:href="@{/}" class="sidebar-marca">
-        <span class="marca-icone"><i class="bi bi-lightning-charge-fill"></i></span>
         <span>Gestão<strong>Academia</strong></span>
     </a>
 
     <nav class="sidebar-nav">
         <span class="sidebar-titulo">Geral</span>
-        <a th:href="@{/}" th:classappend="${ativo == 'inicio'} ? 'ativo'"><i class="bi bi-grid-1x2"></i> Início</a>
-        <a sec:authorize="hasAuthority('Admin')" th:href="@{/register}" th:classappend="${ativo == 'usuarios'} ? 'ativo'"><i class="bi bi-person-gear"></i> Usuários</a>
-        <a sec:authorize="hasAuthority('Aluno')" th:href="@{/minha-conta}" th:classappend="${ativo == 'minha-conta'} ? 'ativo'"><i class="bi bi-person-badge"></i> Minha conta</a>
+        <a th:href="@{/}" th:classappend="${ativo == 'inicio'} ? 'ativo'">Início</a>
+        <a sec:authorize="hasAuthority('Admin')" th:href="@{/register}" th:classappend="${ativo == 'usuarios'} ? 'ativo'">Usuários</a>
+        <a sec:authorize="hasAuthority('Aluno')" th:href="@{/minha-conta}" th:classappend="${ativo == 'minha-conta'} ? 'ativo'">Minha conta</a>
 
         <span class="sidebar-titulo">Academia</span>
-        <a th:href="@{/planos}" th:classappend="${ativo == 'planos'} ? 'ativo'"><i class="bi bi-card-checklist"></i> Planos</a>
-        <a th:href="@{/modalidades}" th:classappend="${ativo == 'modalidades'} ? 'ativo'"><i class="bi bi-bicycle"></i> Modalidades</a>
-        <a th:href="@{/instrutores}" th:classappend="${ativo == 'instrutores'} ? 'ativo'"><i class="bi bi-person-badge"></i> Instrutores</a>
+        <a th:href="@{/planos}" th:classappend="${ativo == 'planos'} ? 'ativo'">Planos</a>
+        <a th:href="@{/modalidades}" th:classappend="${ativo == 'modalidades'} ? 'ativo'">Modalidades</a>
+        <a th:href="@{/instrutores}" th:classappend="${ativo == 'instrutores'} ? 'ativo'">Instrutores</a>
 
         <span sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" class="sidebar-titulo">Atendimento</span>
-        <a sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" th:href="@{/alunos}" th:classappend="${ativo == 'alunos'} ? 'ativo'"><i class="bi bi-people"></i> Alunos</a>
-        <a sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" th:href="@{/matriculas}" th:classappend="${ativo == 'matriculas'} ? 'ativo'"><i class="bi bi-journal-check"></i> Matrículas</a>
-        <a sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" th:href="@{/mensalidades}" th:classappend="${ativo == 'mensalidades'} ? 'ativo'"><i class="bi bi-cash-coin"></i> Mensalidades</a>
-        <a sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" th:href="@{/acessos}" th:classappend="${ativo == 'acessos'} ? 'ativo'"><i class="bi bi-door-open"></i> Check-in</a>
+        <a sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" th:href="@{/alunos}" th:classappend="${ativo == 'alunos'} ? 'ativo'">Alunos</a>
+        <a sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" th:href="@{/matriculas}" th:classappend="${ativo == 'matriculas'} ? 'ativo'">Matrículas</a>
+        <a sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" th:href="@{/mensalidades}" th:classappend="${ativo == 'mensalidades'} ? 'ativo'">Mensalidades</a>
+        <a sec:authorize="hasAnyAuthority('Admin', 'Recepcao')" th:href="@{/acessos}" th:classappend="${ativo == 'acessos'} ? 'ativo'">Check-in</a>
     </nav>
 </aside>
 
 <header th:fragment="topo(titulo)" class="topo">
     <button class="btn btn-icone d-lg-none" type="button" onclick="document.getElementById('sidebar').classList.toggle('aberto')">
-        <i class="bi bi-list"></i>
+        Menu
     </button>
     <h1 class="topo-titulo" th:text="${titulo}">Início</h1>
     <div class="topo-usuario" sec:authorize="isAuthenticated()">
@@ -39,7 +38,7 @@
         </div>
         <span class="avatar"><i class="bi bi-person"></i></span>
         <form th:action="@{/logout}" method="post">
-            <button type="submit" class="btn btn-sair" title="Sair"><i class="bi bi-box-arrow-right"></i></button>
+            <button type="submit" class="btn btn-sair" title="Sair">Sair</button>
         </form>
     </div>
 </header>

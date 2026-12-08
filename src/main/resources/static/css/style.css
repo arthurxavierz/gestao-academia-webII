@@ -12,7 +12,6 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
     background: var(--cor-fundo);
     color: var(--cor-texto);
 }
@@ -143,7 +142,7 @@ body {
 
 .btn-sair {
     color: var(--cor-texto-suave);
-    font-size: 1.2rem;
+    font-size: .9rem;
     padding: 4px 8px;
 }
 
@@ -197,7 +196,7 @@ body {
 
 .acesso-card h1 {
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 600;
     margin: 24px 0 4px;
 }
 
@@ -230,7 +229,7 @@ body {
 }
 
 .btn-icone {
-    font-size: 1.4rem;
+    font-size: 1rem;
     padding: 2px 8px;
 }
 
@@ -252,7 +251,7 @@ body {
 }
 
 .banner h2 {
-    font-weight: 800;
+    font-weight: 600;
     margin: 8px 0;
 }
 
@@ -389,7 +388,7 @@ body {
 
 .pagina-cabecalho h2 {
     font-size: 1.35rem;
-    font-weight: 800;
+    font-weight: 600;
     margin: 0;
 }
 
@@ -449,20 +448,21 @@ body {
 
 .badge-status {
     display: inline-block;
-    font-size: .75rem;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 500;
+    padding: 1px 6px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
 }
 
 .etiqueta {
     display: inline-block;
-    font-size: .75rem;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 20px;
-    background: #fff7ed;
-    color: #c2410c;
+    font-size: .8rem;
+    padding: 1px 6px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background: #f8f9fa;
+    color: #495057;
     margin: 2px 4px 2px 0;
 }
 
@@ -492,10 +492,10 @@ body {
     accent-color: var(--cor-principal);
 }
 
-.badge-status.ativo { background: #dcfce7; color: #15803d; }
-.badge-status.inativo { background: #f1f5f9; color: #64748b; }
-.badge-status.aberta { background: #fef3c7; color: #b45309; }
-.badge-status.atrasada { background: #fee2e2; color: #b91c1c; }
+.badge-status.ativo { color: #198754; }
+.badge-status.inativo { color: #6c757d; }
+.badge-status.aberta { color: #b45309; }
+.badge-status.atrasada { color: #dc3545; }
 
 .btn-acao {
     display: inline-grid;
@@ -535,7 +535,7 @@ body {
 
 .rodape {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     padding: 18px 28px;
     color: var(--cor-texto-suave);
     font-size: .85rem;

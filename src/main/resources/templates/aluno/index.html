@@ -15,7 +15,7 @@
                     <p>Pessoas que frequentam a academia.</p>
                 </div>
                 <a th:href="@{/alunos/novo}" class="btn btn-principal">
-                    <i class="bi bi-plus-lg"></i> Cadastrar Aluno
+                    Cadastrar Aluno
                 </a>
             </div>
 
@@ -25,7 +25,6 @@
 
             <form th:action="@{/alunos}" method="get" class="busca">
                 <div class="input-group">
-                    <span class="input-group-text"><i class="bi bi-search"></i></span>
                     <input type="text" name="busca" th:value="${busca}" class="form-control"
                            placeholder="Buscar por nome ou CPF">
                     <button type="submit" class="btn btn-principal">Buscar</button>
