@@ -24,4 +24,7 @@ public interface CobrancaRepository extends JpaRepository<Cobranca, Long> {
 
     long countByStatus(StatusCobranca status);
 
+    List<Cobranca> findByMatriculaAlunoNomeContainingIgnoreCaseOrMatriculaAlunoCpfContainingOrderByDataVencimentoAsc(
+            String nome, String cpf);
+
 }

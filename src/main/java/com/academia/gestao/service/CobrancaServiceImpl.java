@@ -19,9 +19,14 @@ public class CobrancaServiceImpl implements CobrancaService {
     }
 
     @Override
-    public List<Cobranca> getAllCobrancas() {
+    public List<Cobranca> buscarCobrancas(String busca) {
         marcarAtrasadas();
-        return cobrancaRepository.findAllByOrderByDataVencimentoAsc();
+        if (busca == null || busca.isBlank()) {
+            return cobrancaRepository.findAllByOrderByDataVencimentoAsc();
+        }
+        return cobrancaRepository
+                .findByMatriculaAlunoNomeContainingIgnoreCaseOrMatriculaAlunoCpfContainingOrderByDataVencimentoAsc(
+                        busca.trim(), busca.trim());
     }
 
     private void marcarAtrasadas() {

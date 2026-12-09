@@ -2,6 +2,7 @@ package com.academia.gestao.controller;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.reset;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -84,7 +85,7 @@ public class CobrancaControllerTest {
     @WithMockUser(username = "recepcao@academia.com", authorities = { "Recepcao" })
     @DisplayName("GET /mensalidades - Recepção vê as mensalidades com valor e vencimento")
     void testIndexRecepcao() throws Exception {
-        when(cobrancaService.getAllCobrancas()).thenReturn(List.of(testCreateCobranca(StatusCobranca.ABERTA)));
+        when(cobrancaService.buscarCobrancas(null)).thenReturn(List.of(testCreateCobranca(StatusCobranca.ABERTA)));
 
         mockMvc.perform(get("/mensalidades"))
                 .andExpect(status().isOk())
@@ -100,13 +101,27 @@ public class CobrancaControllerTest {
     @WithMockUser(username = "admin@academia.com", authorities = { "Admin" })
     @DisplayName("GET /mensalidades - Mostra o status de cada mensalidade")
     void testIndexStatus() throws Exception {
-        when(cobrancaService.getAllCobrancas()).thenReturn(List.of(
+        when(cobrancaService.buscarCobrancas(null)).thenReturn(List.of(
                 testCreateCobranca(StatusCobranca.PAGA), testCreateCobranca(StatusCobranca.ATRASADA)));
 
         mockMvc.perform(get("/mensalidades"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Paga")))
                 .andExpect(content().string(containsString("Atrasada")));
+    }
+
+    @Test
+    @WithMockUser(username = "recepcao@academia.com", authorities = { "Recepcao" })
+    @DisplayName("GET /mensalidades?busca= - Busca as mensalidades do aluno por nome ou CPF")
+    void testIndexBusca() throws Exception {
+        when(cobrancaService.buscarCobrancas("joão")).thenReturn(List.of(testCreateCobranca(StatusCobranca.ABERTA)));
+
+        mockMvc.perform(get("/mensalidades").param("busca", "joão"))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("busca", "joão"))
+                .andExpect(content().string(containsString("João Pereira")));
+
+        verify(cobrancaService).buscarCobrancas("joão");
     }
 
     @Test

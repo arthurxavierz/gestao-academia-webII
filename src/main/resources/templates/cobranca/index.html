@@ -19,6 +19,14 @@
                 </a>
             </div>
 
+            <form th:action="@{/mensalidades}" method="get" class="busca">
+                <div class="input-group">
+                    <input type="text" name="busca" th:value="${busca}" class="form-control"
+                           placeholder="Buscar por aluno ou CPF">
+                    <button type="submit" class="btn btn-principal">Buscar</button>
+                </div>
+            </form>
+
             <div th:if="${param.pago}" class="alert alert-success">
                 Pagamento registrado com sucesso.
             </div>

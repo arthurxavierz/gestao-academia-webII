@@ -6,6 +6,6 @@ import com.academia.gestao.model.Cobranca;
 
 public interface CobrancaService {
 
-    List<Cobranca> getAllCobrancas();
+    List<Cobranca> buscarCobrancas(String busca);
 
 }
